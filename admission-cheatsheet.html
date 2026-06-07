@@ -1,0 +1,1493 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ЯГМУ — Шпаргалка приёмной комиссии 2026</title>
+
+<style>
+/* ===== RESET ===== */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --sidebar-w: 280px;
+
+  /* Quiet luxury palette */
+  --bg: #f6f5f2;
+  --bg-warm: #faf9f7;
+  --text: #2c2a29;
+  --text-secondary: #5a5652;
+  --text-muted: #6f6b66;
+  --border: #e5e3df;
+  --border-strong: #d4d0ca;
+  --accent: #3a4d5c;
+  --accent-soft: #4a6172;
+  --accent-pale: rgba(58, 77, 92, 0.06);
+  --card-bg: #ffffff;
+
+  /* Accent tones */
+  --terracotta: #8c7a6b;
+  --terracotta-pale: rgba(140, 122, 107, 0.1);
+  --olive: #6b7c5e;
+  --olive-pale: rgba(107, 124, 94, 0.08);
+
+  /* Status */
+  --danger: #a8463a;
+  --danger-pale: rgba(168, 70, 58, 0.06);
+  --danger-border: rgba(168, 70, 58, 0.18);
+  --warning: #9a7b3e;
+  --warning-pale: rgba(154, 123, 62, 0.07);
+  --warning-border: rgba(154, 123, 62, 0.2);
+  --success: #5b7a5e;
+  --success-pale: rgba(91, 122, 94, 0.07);
+  --success-border: rgba(91, 122, 94, 0.2);
+
+  /* Animation */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --duration-slow: 700ms;
+  --duration-normal: 500ms;
+  --duration-fast: 300ms;
+
+  --radius: 10px;
+  --radius-sm: 6px;
+  --font-mono: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+}
+
+/* ===== CUSTOM SELECTION ===== */
+::selection {
+  background: rgba(58, 77, 92, 0.15);
+  color: var(--text);
+}
+
+/* ===== SCROLL PROGRESS BAR ===== */
+#progress-bar {
+  position: fixed;
+  top: 0;
+  left: var(--sidebar-w);
+  right: 0;
+  height: 2px;
+  z-index: 300;
+  transform-origin: left;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, var(--accent), var(--accent-soft), var(--terracotta));
+  opacity: 0.8;
+}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+/* ===== BODY ===== */
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Inter, Roboto, 'Noto Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.75;
+  font-size: 15px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  letter-spacing: 0.01em;
+}
+
+/* ===== SIDEBAR ===== */
+#sidebar {
+  position: fixed;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: var(--sidebar-w);
+  background: rgba(246, 245, 242, 0.96);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  z-index: 100;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--border);
+}
+
+#sidebar::-webkit-scrollbar { width: 3px; }
+#sidebar::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+.sidebar-header {
+  padding: 28px 24px 20px;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.sidebar-header h1 {
+  font-family: 'Optima', 'Helvetica Neue', Georgia, serif;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  color: var(--accent);
+  text-transform: uppercase;
+  line-height: 1.3;
+}
+
+.sidebar-header small {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-weight: 400;
+  margin-top: 6px;
+  display: block;
+  line-height: 1.5;
+}
+
+.nav-group { padding: 12px 0; }
+
+.nav-group-title {
+  padding: 8px 24px 6px;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1.8px;
+  color: var(--text-muted);
+}
+
+.nav-link {
+  display: block;
+  padding: 7px 16px 7px 24px;
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 450;
+  transition: color 0.2s ease, background-color 0.2s ease;
+  border-left: 2px solid transparent;
+  letter-spacing: 0.01em;
+  position: relative;
+  overflow: hidden;
+}
+
+.nav-link::before {
+  content: '';
+  position: absolute;
+  left: 24px;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  background: var(--accent-pale);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--duration-fast) var(--ease-out-quart);
+  border-radius: 0 4px 4px 0;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.nav-link:hover::before {
+  transform: scaleX(1);
+}
+
+.nav-link:hover {
+  color: var(--accent);
+  border-left-color: var(--accent);
+}
+
+.nav-link.active {
+  color: var(--accent);
+  font-weight: 600;
+  background: var(--accent-pale);
+  border-left-color: var(--accent);
+}
+
+/* ===== MAIN ===== */
+#main {
+  margin-left: var(--sidebar-w);
+  padding: 48px 56px 80px;
+  max-width: 860px;
+  position: relative;
+}
+
+/* ===== HEADINGS ===== */
+h2 {
+  font-family: 'Optima', 'Helvetica Neue', Georgia, 'Noto Serif', serif;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--accent);
+  margin: 48px 0 8px;
+  letter-spacing: -0.2px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+h2:first-of-type { margin-top: 0; }
+
+h3 {
+  font-family: 'Optima', 'Helvetica Neue', Georgia, serif;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text);
+  margin: 32px 0 14px;
+  letter-spacing: -0.1px;
+}
+
+/* ===== CARDS (text blocks) ===== */
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px 26px;
+  margin-bottom: 16px;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.015), 0 1px 1px rgba(0,0,0,0.01);
+  transition: box-shadow 0.25s ease;
+}
+
+.card:hover {
+  box-shadow: 0 2px 6px rgba(0,0,0,0.025);
+}
+
+.card-title {
+  font-family: 'Optima', 'Helvetica Neue', Georgia, serif;
+  font-weight: 600;
+  font-size: 14px;
+  margin-bottom: 12px;
+  color: var(--accent);
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.card p {
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.75;
+  margin-bottom: 6px;
+}
+
+.card ul {
+  margin-left: 18px;
+  margin-top: 8px;
+}
+
+.card ul li {
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.85;
+  margin-bottom: 4px;
+}
+
+/* ===== TABLE WRAPPER (for tables) ===== */
+.table-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 26px;
+  margin-bottom: 16px;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.015), 0 1px 1px rgba(0,0,0,0.01);
+  transition: box-shadow 0.25s ease;
+}
+
+.table-card:hover {
+  box-shadow: 0 2px 6px rgba(0,0,0,0.025);
+}
+
+.table-card .card-title {
+  font-weight: 600;
+  font-size: 14px;
+  margin-bottom: 16px;
+  color: var(--accent);
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+/* ===== TABLES ===== */
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 13px;
+}
+
+thead th {
+  background: var(--bg-warm);
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--border-strong);
+  text-align: left;
+  vertical-align: top;
+}
+
+thead th:first-child { border-radius: var(--radius-sm) 0 0 0; }
+thead th:last-child { border-radius: 0 var(--radius-sm) 0 0; }
+
+tbody td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-secondary);
+  vertical-align: top;
+  font-size: 13px;
+  transition: background-color var(--duration-fast) ease;
+}
+
+/* Rounded bottom corners on last row */
+tbody tr:last-child td:first-child { border-radius: 0 0 0 var(--radius-sm); }
+tbody tr:last-child td:last-child { border-radius: 0 0 var(--radius-sm) 0; }
+
+tbody tr:last-child td { border-bottom: none; }
+
+tbody tr:hover td { background: var(--accent-pale); }
+
+td.code-col {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--accent-soft);
+  font-weight: 500;
+}
+
+.muted {
+  color: var(--text-muted) !important;
+  font-size: 12px !important;
+  line-height: 1.7 !important;
+}
+
+/* ===== TAGS ===== */
+.tag {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: var(--radius-sm);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.6;
+  transition: transform var(--duration-fast) var(--ease-out-quart), box-shadow var(--duration-fast) ease;
+}
+
+.tag { background: var(--accent-pale); color: var(--accent-soft); }
+.tag-success { background: var(--olive-pale); color: var(--olive); }
+.tag-danger { background: var(--danger-pale); color: var(--danger); }
+.tag-warning { background: var(--warning-pale); color: var(--warning); }
+
+.tag:hover {
+  transform: translateY(-1px);
+}
+
+/* ===== ALERTS ===== */
+.alert {
+  padding: 15px 20px;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  margin: 16px 0;
+  border-left: 3px solid;
+  line-height: 1.75;
+  font-weight: 450;
+}
+
+.alert-danger {
+  background: var(--danger-pale);
+  border-left-color: var(--danger);
+  color: #7a352c;
+}
+
+.alert-success {
+  background: var(--success-pale);
+  border-left-color: var(--success);
+  color: #3e5c42;
+}
+
+.alert-warning {
+  background: var(--warning-pale);
+  border-left-color: var(--warning);
+  color: #6e5830;
+}
+
+.alert strong { font-weight: 700; }
+
+/* ===== TIMELINE ===== */
+.timeline { list-style: none; padding: 0; }
+
+.timeline li {
+  position: relative;
+  padding: 12px 0 12px 30px;
+  border-left: 1px solid var(--border);
+  margin-left: 7px;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.timeline li::before {
+  content: '';
+  position: absolute;
+  left: -4px;
+  top: 18px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0.5;
+  transition: opacity var(--duration-fast) ease, transform var(--duration-fast) var(--ease-out-quart);
+}
+
+.timeline li:hover::before {
+  opacity: 0.9;
+  transform: scale(1.6);
+}
+
+.timeline .date {
+  font-weight: 600;
+  color: var(--accent);
+  font-size: 12px;
+  font-family: var(--font-mono);
+  background: var(--accent-pale);
+  padding: 2px 8px;
+  border-radius: 4px;
+  margin-right: 6px;
+  display: inline;
+  letter-spacing: 0;
+  transition: background-color var(--duration-fast) ease;
+}
+
+.timeline .date:hover {
+  background: rgba(58, 77, 92, 0.12);
+}
+
+/* ===== QUICK GRID ===== */
+.quick-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 14px;
+  margin: 16px 0;
+}
+
+.quick-item {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 16px;
+  text-align: center;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.015), 0 1px 1px rgba(0,0,0,0.01);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s var(--ease-out-quart);
+}
+
+.quick-item:hover {
+  border-color: var(--border-strong);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.045);
+  transform: translateY(-2px);
+}
+
+.quick-item .num {
+  font-family: 'Optima', 'Helvetica Neue', Georgia, serif;
+  font-size: 30px;
+  font-weight: 600;
+  color: var(--accent);
+  line-height: 1.1;
+  margin-bottom: 6px;
+  letter-spacing: -0.5px;
+}
+
+.quick-item .label {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  font-weight: 450;
+  line-height: 1.5;
+}
+
+/* ===== SECTION SCROLL ===== */
+section[id] { scroll-margin-top: 10px; }
+
+/* ===== LINKS ===== */
+a[href] {
+  color: var(--accent-soft);
+  text-decoration: none;
+  border-bottom: 1px solid var(--border);
+  transition: color var(--duration-fast) ease, border-color var(--duration-fast) ease;
+}
+
+a[href]:hover {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+/* ===== SCROLL-TO-TOP BUTTON ===== */
+#scrollTop {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,0.95);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: var(--text-muted);
+  font-size: 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.4s ease, transform 0.4s var(--ease-out-expo), border-color 0.2s ease, color 0.2s ease;
+  pointer-events: none;
+  z-index: 250;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+
+#scrollTop.visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+#scrollTop:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+/* ===== FOCUS STYLES ===== */
+.nav-link:focus-visible,
+#scrollTop:focus-visible,
+.mobile-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ===== FOOTER ===== */
+footer.site-footer {
+  text-align: center;
+  padding: 48px 0 0;
+  margin-top: 48px;
+  border-top: 1px solid var(--border);
+}
+
+footer.site-footer p {
+  color: var(--text-muted);
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+footer.site-footer a {
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+footer.site-footer a:hover { color: var(--accent); }
+
+/* ===== MINIMALIST FOOTER DECORATION (replaces loader) ===== */
+.footer-decor {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 20px;
+  padding-top: 16px;
+}
+
+.footer-decor::before,
+.footer-decor::after {
+  content: '';
+  height: 1px;
+  width: 48px;
+  background: var(--border);
+}
+
+.footer-decor span {
+  font-family: 'Optima', 'Helvetica Neue', Georgia, serif;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 3px;
+  color: var(--border-strong);
+  text-transform: uppercase;
+}
+
+/* ===== SCROLL REVEAL ANIMATIONS ===== */
+
+/* Base hidden state — everything is invisible initially */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity var(--duration-slow) var(--ease-out-expo),
+              transform var(--duration-slow) var(--ease-out-expo);
+  will-change: opacity, transform;
+}
+
+.reveal.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Stagger children */
+.stagger-children > * {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity var(--duration-normal) var(--ease-out-expo),
+              transform var(--duration-normal) var(--ease-out-expo);
+  will-change: opacity, transform;
+}
+
+.stagger-children.revealed > *:nth-child(1) { transition-delay: 0ms; opacity: 1; transform: translateY(0); }
+.stagger-children.revealed > *:nth-child(2) { transition-delay: 80ms; opacity: 1; transform: translateY(0); }
+.stagger-children.revealed > *:nth-child(3) { transition-delay: 160ms; opacity: 1; transform: translateY(0); }
+.stagger-children.revealed > *:nth-child(4) { transition-delay: 240ms; opacity: 1; transform: translateY(0); }
+.stagger-children.revealed > *:nth-child(5) { transition-delay: 320ms; opacity: 1; transform: translateY(0); }
+.stagger-children.revealed > *:nth-child(6) { transition-delay: 400ms; opacity: 1; transform: translateY(0); }
+.stagger-children.revealed > *:nth-child(7) { transition-delay: 480ms; opacity: 1; transform: translateY(0); }
+.stagger-children.revealed > *:nth-child(8) { transition-delay: 560ms; opacity: 1; transform: translateY(0); }
+.stagger-children.revealed > *:nth-child(n+9) { transition-delay: 640ms; opacity: 1; transform: translateY(0); }
+
+/* Quick grid stagger */
+.quick-grid .quick-item {
+  opacity: 0;
+  transform: translateY(18px) scale(0.97);
+  transition: opacity var(--duration-normal) var(--ease-out-expo),
+              transform var(--duration-normal) var(--ease-out-expo),
+              border-color 0.25s ease,
+              box-shadow 0.25s ease;
+}
+
+.quick-grid.revealed .quick-item {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Individual quick grid item delays */
+.quick-grid.revealed .quick-item:nth-child(1) { transition-delay: 0ms; }
+.quick-grid.revealed .quick-item:nth-child(2) { transition-delay: 70ms; }
+.quick-grid.revealed .quick-item:nth-child(3) { transition-delay: 140ms; }
+.quick-grid.revealed .quick-item:nth-child(4) { transition-delay: 210ms; }
+.quick-grid.revealed .quick-item:nth-child(5) { transition-delay: 280ms; }
+.quick-grid.revealed .quick-item:nth-child(6) { transition-delay: 350ms; }
+.quick-grid.revealed .quick-item:nth-child(7) { transition-delay: 420ms; }
+.quick-grid.revealed .quick-item:nth-child(8) { transition-delay: 490ms; }
+
+/* Timeline stagger */
+.timeline li {
+  opacity: 0;
+  transform: translateX(-10px);
+  transition: opacity var(--duration-normal) var(--ease-out-expo),
+              transform var(--duration-normal) var(--ease-out-expo);
+}
+
+.timeline.revealed li {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.timeline li:nth-child(1) { transition-delay: 0ms; }
+.timeline li:nth-child(2) { transition-delay: 60ms; }
+.timeline li:nth-child(3) { transition-delay: 120ms; }
+.timeline li:nth-child(4) { transition-delay: 180ms; }
+.timeline li:nth-child(5) { transition-delay: 240ms; }
+.timeline li:nth-child(6) { transition-delay: 300ms; }
+.timeline li:nth-child(7) { transition-delay: 360ms; }
+.timeline li:nth-child(8) { transition-delay: 420ms; }
+.timeline li:nth-child(9) { transition-delay: 480ms; }
+.timeline li:nth-child(10) { transition-delay: 540ms; }
+.timeline li:nth-child(11) { transition-delay: 600ms; }
+.timeline li:nth-child(12) { transition-delay: 660ms; }
+
+/* Table row stagger */
+.table-card table tbody tr {
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity var(--duration-fast) ease,
+              transform var(--duration-fast) ease,
+              background-color var(--duration-fast) ease;
+}
+
+.table-card table tbody.revealed tr {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Alert slide-in */
+.alert {
+  opacity: 0;
+  transform: translateX(-12px);
+  transition: opacity var(--duration-normal) var(--ease-out-expo),
+              transform var(--duration-normal) var(--ease-out-expo);
+}
+
+.alert.revealed {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Section heading underline animation */
+h2 {
+  position: relative;
+}
+
+h2::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--accent);
+  transition: width 1s var(--ease-out-expo);
+}
+
+h2.revealed::after {
+  width: 100%;
+}
+
+/* ===== MOBILE ===== */
+.mobile-toggle {
+  display: none;
+  position: fixed;
+  top: 14px;
+  left: 14px;
+  z-index: 200;
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,0.95);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: var(--text);
+  font-size: 18px;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+.mobile-toggle:hover { background: var(--bg-warm); border-color: var(--border-strong); }
+
+.mobile-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(44, 42, 41, 0.15);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  z-index: 90;
+}
+
+@media (max-width: 1024px) {
+  :root { --sidebar-w: 250px; }
+  #main { padding: 40px 36px 60px; }
+  #progress-bar { left: var(--sidebar-w); }
+}
+
+@media (max-width: 768px) {
+  #progress-bar { left: 0; }
+  .mobile-toggle { display: flex; }
+  .mobile-overlay.active { display: block; }
+
+  #sidebar {
+    transform: translateX(-100%);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 150;
+    width: 80vw;
+    max-width: 300px;
+    background: rgba(246, 245, 242, 0.98);
+  }
+  #sidebar.open { transform: translateX(0); }
+
+  #main {
+    margin-left: 0;
+    padding: 24px 18px 60px;
+  }
+
+  h2 { font-size: 20px; margin-top: 36px; }
+  h3 { font-size: 15px; }
+
+  .quick-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .quick-item .num { font-size: 26px; }
+
+  table { font-size: 12px; }
+  th, td { padding: 8px 10px; }
+  .card, .table-card { padding: 18px; }
+}
+
+@media (max-width: 480px) {
+  .quick-grid { grid-template-columns: repeat(2, 1fr); }
+  h2 { font-size: 18px; }
+  .quick-item .num { font-size: 22px; }
+  #scrollTop { bottom: 16px; right: 16px; width: 40px; height: 40px; }
+}
+
+@media print {
+  #sidebar, .mobile-toggle, #scrollTop, #progress-bar { display: none !important; }
+  #main { margin-left: 0; padding: 20px; max-width: none; }
+  .card, .table-card { box-shadow: none; border: 1px solid #ccc; break-inside: avoid; }
+  body { background: #fff; }
+  h2 { color: #000; border-bottom-color: #000; }
+  .reveal { opacity: 1; transform: none !important; }
+  .stagger-children > * { opacity: 1; transform: none !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- PROGRESS BAR -->
+<div id="progress-bar"></div>
+
+<!-- MOBILE TOGGLE -->
+<button class="mobile-toggle" id="mobileToggle">&#9776;</button>
+<div class="mobile-overlay" id="mobileOverlay"></div>
+
+<!-- SCROLL TO TOP -->
+<button id="scrollTop" title="Наверх" aria-label="Наверх">&#8593;</button>
+
+<!-- SIDEBAR -->
+<nav id="sidebar">
+  <div class="sidebar-header">
+    <h1>ЯГМУ</h1>
+    <small>Шпаргалка приёмной комиссии 2026</small>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">Основное</div>
+    <a class="nav-link" href="#contacts">Контакты</a>
+    <a class="nav-link" href="#quick">Быстрый обзор</a>
+    <a class="nav-link" href="#programs">Программы + цены</a>
+    <a class="nav-link" href="#exams">Вступительные</a>
+    <a class="nav-link" href="#minscores">Мин. баллы</a>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-title">Зачисление</div>
+    <a class="nav-link" href="#achievements">Достижения</a>
+    <a class="nav-link" href="#documents">Документы</a>
+    <a class="nav-link" href="#dates">Ключевые даты</a>
+    <a class="nav-link" href="#stages">Этапы зачисления</a>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-title">Справочное</div>
+    <a class="nav-link" href="#groups">Конкурсные группы</a>
+    <a class="nav-link" href="#rules">Правила приёма</a>
+    <a class="nav-link" href="#prof">На базе СПО/ВПО</a>
+    <a class="nav-link" href="#quotas">Квоты</a>
+    <a class="nav-link" href="#extras">Прочее</a>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<main id="main">
+
+<section id="contacts">
+<h2>Контакты приёмной комиссии</h2>
+
+<div class="card reveal">
+  <div class="card-title">Ярославский государственный медицинский университет</div>
+  <p>ФГБОУ ВО ЯГМУ Минздрава России</p>
+  <p class="muted">Председатель ПК: Хохлов Александр Леонидович, академик РАН, ректор</p>
+  <p class="muted">Ответственный секретарь ПК: Политов Станислав Ярославович</p>
+</div>
+
+<div class="card reveal">
+  <div class="card-title">&#128205; Адрес</div>
+  <p>150054, г. Ярославль, ул. Чкалова, д. 6/7 (приёмная комиссия)</p>
+  <p class="muted">Главный корпус: 150000, г. Ярославль, ул. Революционная, 5</p>
+</div>
+
+<div class="card reveal">
+  <div class="card-title">&#128222; Телефоны</div>
+  <p>+7 (4852) 32-29-75 — приёмная комиссия</p>
+  <p>+7 (910) 973-04-45 (короткий 33-04-45) — приёмная комиссия</p>
+  <p>+7 (930) 100-01-07 — приёмная комиссия</p>
+</div>
+
+<div class="card reveal">
+  <div class="card-title">&#128231; Email</div>
+  <p>ysmupriem@mail.ru — приёмная комиссия</p>
+  <p class="muted">rector@ysmu.ru — ректорат</p>
+</div>
+
+<div class="card reveal">
+  <div class="card-title">&#128337; График работы ПК</div>
+  <p>Понедельник – Пятница: 10:00 – 16:00</p>
+  <p>Суббота: 09:00 – 13:00</p>
+</div>
+
+<div class="card reveal">
+  <div class="card-title">&#127760; Сайты</div>
+  <p>Официальный сайт: <a href="https://ysmu.ru" target="_blank">ysmu.ru</a></p>
+  <p>Раздел абитуриенту: <a href="https://ysmu.ru/abitur/" target="_blank">ysmu.ru/abitur/</a></p>
+  <p>Контакты ПК: <a href="https://ysmu.ru/abitur/kontakty-priemnoy-komissii/" target="_blank">ysmu.ru/abitur/kontakty-priemnoy-komissii/</a></p>
+  <p class="muted" style="margin-top:6px;">Подача через Госуслуги: «Поступление в вуз онлайн» с 20.06.2026</p>
+</div>
+</section>
+
+<section id="quick">
+<h2>Быстрый обзор</h2>
+<div class="quick-grid reveal">
+  <div class="quick-item"><div class="num">10</div><div class="label">Образовательных программ</div></div>
+  <div class="quick-item"><div class="num">477</div><div class="label">Бюджетных мест (общее)</div></div>
+  <div class="quick-item"><div class="num">290</div><div class="label">Платных мест (общее)</div></div>
+  <div class="quick-item"><div class="num">5</div><div class="label">Макс. программ в ЯГМУ</div></div>
+  <div class="quick-item"><div class="num">5</div><div class="label">Макс. организаций (всего)</div></div>
+  <div class="quick-item"><div class="num">10</div><div class="label">Макс. баллов за достижения</div></div>
+  <div class="quick-item"><div class="num">100</div><div class="label">Макс. балл за одно испытание</div></div>
+  <div class="quick-item"><div class="num">20.06</div><div class="label">Начало приёма всех программ</div></div>
+</div>
+<div class="alert alert-success reveal"><strong>Подача документов:</strong> лично, по почте, через Госуслуги («Поступление в вуз онлайн»)</div>
+</section>
+
+<section id="programs">
+<h2>Программы обучения</h2>
+
+
+
+<h3>Специалитет</h3>
+<div class="table-card reveal">
+<table>
+  <thead><tr><th>Код</th><th>Специальность</th><th>Форма</th><th>Срок</th><th>Бюджет</th><th>Платные</th><th>Цена/год</th></tr></thead>
+  <tbody>
+    <tr><td class="code-col">30.05.01</td><td>Медицинская биохимия</td><td>Очная</td><td>6 лет</td><td>9</td><td>15</td><td>318 828₽</td></tr>
+    <tr><td class="code-col">30.05.03</td><td>Медицинская кибернетика</td><td>Очная</td><td>6 лет</td><td>5</td><td>15</td><td>239 718₽</td></tr>
+    <tr><td class="code-col">31.05.01</td><td>Лечебное дело</td><td>Очная</td><td>6 лет</td><td>274</td><td>100</td><td>295 000₽</td></tr>
+    <tr><td class="code-col">31.05.02</td><td>Педиатрия</td><td>Очная</td><td>6 лет</td><td>138</td><td>60</td><td>280 000₽</td></tr>
+    <tr><td class="code-col">31.05.03</td><td>Стоматология</td><td>Очная</td><td>5 лет</td><td>13</td><td>30</td><td>390 000₽</td></tr>
+    <tr><td class="code-col">32.05.01</td><td>Медико-профилактическое дело</td><td>Очная</td><td>6 лет</td><td>0</td><td>15</td><td>200 060₽</td></tr>
+    <tr><td class="code-col">33.05.01</td><td>Фармация</td><td>Очная</td><td>5 лет</td><td>25</td><td>25</td><td>228 249₽</td></tr>
+    <tr><td class="code-col">37.05.01</td><td>Клиническая психология</td><td>Очная</td><td>5 лет 6 мес.</td><td>13</td><td>30</td><td>193 634₽</td></tr>
+  </tbody>
+</table>
+</div>
+<div class="alert alert-warning reveal"><strong>Итого:</strong> 477 бюджетных + 290 платных мест</div>
+
+<h3>Филиал (г. Вологда) Специалитет (очная форма)</h3>
+<div class="table-card reveal">
+<table>
+  <thead><tr><th>Код</th><th>Специальность</th><th>Форма</th><th>Срок</th><th>Бюджет</th><th>Платные</th><th>Цена/год</th></tr></thead>
+  <tbody>
+    <tr><td class="code-col">31.05.01</td><td>Лечебное дело</td><td>Очная</td><td>6 лет</td><td>75</td><td>30</td><td>295 000₽</td></tr>
+  </tbody>
+</table>
+</div>
+<div class="alert alert-warning reveal"><strong>Итого:</strong> 75 бюджетных + 30 платных мест</div>
+
+<h3>Магистратура</h3>
+<div class="table-card reveal">
+<table>
+  <thead><tr><th>Код</th><th>Специальность</th><th>Форма</th><th>Срок</th></tr></thead>
+  <tbody>
+    <tr><td class="code-col">33.04.01</td><td>Промышленная фармация</td><td>Очная</td><td>2 года</td></tr>
+    <tr><td class="code-col">19.04.01</td><td>Биотехнология</td><td>Очная</td><td>2 года</td></tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<section id="exams">
+<h2>Вступительные испытания</h2>
+
+<div class="alert alert-success reveal">Для бакалавриата и специалитета — по результатам ЕГЭ ИЛИ внутренних вступительных испытаний.<br>Для магистратуры — только внутренние вступительные испытания.</div>
+
+<h3>Бакалавриат</h3>
+<div class="table-card reveal">
+<table>
+  <thead><tr><th>Программа</th><th>Приоритетные предметы (1-й, 2-й, 3-й)</th></tr></thead>
+  <tbody>
+    <tr><td>39.03.02 Социальная работа</td><td>Обществознание, История, Русский язык</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>Специалитет</h3>
+<div class="table-card reveal">
+<table>
+  <thead><tr><th>Программа</th><th>Приоритетные предметы (1-й, 2-й, 3-й)</th></tr></thead>
+  <tbody>
+    <tr><td>30.05.01 Мед. биохимия</td><td>Биология, Химия, Русский язык</td></tr>
+    <tr><td>30.05.03 Мед. кибернетика</td><td>Математика, Информатика/Биология, Русский язык</td></tr>
+    <tr><td>31.05.01 Лечебное дело</td><td>Биология, Химия, Русский язык</td></tr>
+    <tr><td>31.05.02 Педиатрия</td><td>Биология, Химия, Русский язык</td></tr>
+    <tr><td>31.05.03 Стоматология</td><td>Биология, Химия, Русский язык</td></tr>
+    <tr><td>32.05.01 Мед.-проф. дело</td><td>Биология, Химия, Русский язык</td></tr>
+    <tr><td>33.05.01 Фармация</td><td>Биология, Химия, Русский язык</td></tr>
+    <tr><td>37.05.01 Клинич. психология</td><td>Биология, Математика, Русский язык</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>Иностранные граждане</h3>
+<div class="card reveal">
+  <p>Сдают внутренние вступительные испытания по предметам, по которым нет результатов ЕГЭ (за год приёма + 4 года до).</p>
+  <p><strong>Лечебное дело (иностранные граждане):</strong> испытания на английском языке.</p>
+  <p>Форма: компьютерное тестирование (очно или дистанционно).</p>
+</div>
+</section>
+
+<section id="minscores">
+<h2>Минимальные баллы за вступительные испытания</h2>
+<div class="alert alert-warning reveal">Установлены Министерством здравоохранения РФ. Минимум не может различаться по видам бюджетов.</div>
+
+<h3>Бакалавриат</h3>
+<div class="table-card reveal">
+<table>
+  <thead><tr><th>Программа</th><th>Обществознание</th><th>История</th><th>Русский язык</th></tr></thead>
+  <tbody>
+    <tr><td>39.03.02 Социальная работа</td><td>42</td><td>32</td><td>36</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>Специалитет</h3>
+<div class="table-card reveal">
+<table>
+  <thead><tr><th>Программа</th><th>Предмет 1</th><th>Предмет 2</th><th>Русский язык</th></tr></thead>
+  <tbody>
+    <tr><td>30.05.01 Мед. биохимия</td><td>Биол. 37</td><td>Хим. 37</td><td>40</td></tr>
+    <tr><td>30.05.03 Мед. кибернетика</td><td>Мат. 36</td><td>Инф. 40 или Биол. 36</td><td>40</td></tr>
+    <tr><td>31.05.01 Лечебное дело</td><td>Биол. 45</td><td>Хим. 37</td><td>50</td></tr>
+    <tr><td>31.05.02 Педиатрия</td><td>Биол. 40</td><td>Хим. 37</td><td>50</td></tr>
+    <tr><td>31.05.03 Стоматология</td><td>Биол. 50</td><td>Хим. 50</td><td>50</td></tr>
+    <tr><td>32.05.01 Мед.-проф. дело</td><td>Биол. 36</td><td>Хим. 36</td><td>40</td></tr>
+    <tr><td>33.05.01 Фармация</td><td>Биол. 36</td><td>Хим. 36</td><td>40</td></tr>
+    <tr><td>37.05.01 Клинич. психология</td><td>Биол. 37</td><td>Мат. 30</td><td>40</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>Магистратура</h3>
+<div class="table-card reveal">
+<table>
+  <thead><tr><th>Программа</th><th>Испытание</th><th>Мин. балл</th></tr></thead>
+  <tbody>
+    <tr><td>33.04.01 Пром. фармация</td><td>Фармация</td><td>60</td></tr>
+    <tr><td>19.04.01 Биотехнология</td><td>Биотехнология</td><td>60</td></tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<section id="achievements">
+<h2>Индивидуальные достижения (бакалавриат / специалитет)</h2>
+<div class="alert alert-warning reveal">Максимум баллов за общие достижения: <strong>10</strong> (не входят в ранжированный список, но учитываются при равенстве). За целевые достижения: <strong>5</strong> баллов (для целевой квоты).</div>
+
+<div class="table-card reveal">
+<div class="card-title">Общие достижения — начисление баллов</div>
+<table>
+  <thead><tr><th>Достижение</th><th>Баллы</th></tr></thead>
+  <tbody>
+    <tr><td>Аттестат с отличием (золотая медаль)</td><td class="tag tag-success">10</td></tr>
+    <tr><td>Призёр/победитель всероссийской олимпиады (11 класс, химия/биология, не старше 4 лет)</td><td class="tag tag-success">10</td></tr>
+    <tr><td>Призёр/победитель всероссийской олимпиады (11 класс, мат/инф/рус, не старше 4 лет)</td><td class="tag">5</td></tr>
+    <tr><td>Призёр/победитель всероссийской олимпиады (10 класс, по профилю предмета)</td><td class="tag">5</td></tr>
+    <tr><td>Диплом всероссийской олимпиады (10-11 класс, &gt;30% заданий)</td><td class="tag">5</td></tr>
+    <tr><td>Олимпиада «Открытие» (химия, биология, экон, мат, инф)</td><td class="tag">5</td></tr>
+    <tr><td>Большая перемена — победитель</td><td class="tag">5</td></tr>
+    <tr><td>Большая перемена — призёр</td><td class="tag">3</td></tr>
+    <tr><td>Старт в будущее — победитель</td><td class="tag">5</td></tr>
+    <tr><td>Старт в будущее — призёр</td><td class="tag">3</td></tr>
+    <tr><td>Диплом олимпиады "Старт в будущее" (&gt;30% заданий)</td><td class="tag">1</td></tr>
+    <tr><td>Будущее медицины — победитель</td><td class="tag">5</td></tr>
+    <tr><td>Будущее медицины — призёр</td><td class="tag">3</td></tr>
+    <tr><td>Диплом олимпиады "Будущее медицины" (&gt;30% заданий)</td><td class="tag">1</td></tr>
+    <tr><td>Лабиринты науки (инфотех, биотех, экология, химия)</td><td class="tag">5</td></tr>
+    <tr><td>Лабиринты науки — лауреат</td><td class="tag">3</td></tr>
+    <tr><td>Военная служба по призыву</td><td class="tag">5</td></tr>
+    <tr><td>ВДНВ (СВО)</td><td class="tag">5</td></tr>
+    <tr><td>Знак ГТО (любой уровень, соответствующий возрасту)</td><td class="tag">2</td></tr>
+    <tr><td>Чемпион/призёр ОИ/Паралимпийских/Сурдлимпийских и др</td><td class="tag">1</td></tr>
+    <tr><td>Чемпион мира/Европы (не-Олимпийские виды)</td><td class="tag">1</td></tr>
+    <tr><td>Абилимпикс</td><td class="tag">1</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="table-card reveal">
+<div class="card-title">Достижения для магистратуры (макс. 10 баллов)</div>
+<table>
+  <thead><tr><th>Достижение</th><th>Баллы</th></tr></thead>
+  <tbody>
+    <tr><td>Диплом с отличием (красный диплом)</td><td class="tag tag-success">10</td></tr>
+    <tr><td>Стипендиат Президента/Правительства РФ</td><td class="tag tag-success">10</td></tr>
+    <tr><td>Публикация в ВАК/Белом списке/РИНЦ</td><td class="tag tag-success">10</td></tr>
+    <tr><td>Заявка на охранный документ / грант</td><td class="tag tag-success">10</td></tr>
+    <tr><td>Победитель «Я — профессионал»</td><td class="tag tag-success">10</td></tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<section id="documents">
+<h2>Документы</h2>
+
+<h3>Общие требования</h3>
+<div class="card reveal">
+  <p><strong>Требования к образованию:</strong></p>
+  <ul style="margin-left:16px;margin-top:6px;">
+    <li>Бакалавриат / специалитет — среднее общее образование (11 классов)</li>
+    <li>Магистратура — высшее образование (бакалавриат/специалитет)</li>
+  </ul>
+</div>
+
+<h3>Подача документов</h3>
+<div class="card reveal">
+  <ul style="margin-left:16px;">
+    <li>Заявление о приёме</li>
+    <li>Заявление о согласии на обработку персональных данных</li>
+    <li>Документ об образовании с приложением (аттестат/диплом)</li>
+    <li>СНИЛС</li>
+    <li>Результаты ЕГЭ (электронно, автоматически)</li>
+    <li>Документы, подтверждающие достижения</li>
+    <li>Копии документа (документов), удостоверяющий личность</li>
+    <li>Копия медицинской справки формы 086/у</li>
+    <li>Фотографии 3x4</li>
+  </ul>
+</div>
+
+<div class="alert alert-success reveal">Поступающий может поступать в <strong>до 5</strong> образовательных организаций и в <strong>до 5</strong> программ ЯГМУ одновременно.</div>
+</section>
+
+<section id="dates">
+<h2>Ключевые даты 2026</h2>
+<div class="alert alert-danger reveal"><strong>Общий старт приёма всех программ:</strong> 20 июня 2026</div>
+
+<h3>Бакалавриат и специалитет — бюджетные места</h3>
+<div class="card reveal">
+  <ul class="timeline reveal">
+    <li><span class="date">20 июня</span> Начало приёма заявлений и документов (лично, почта, Госуслуги)</li>
+    <li><span class="date">10 июля</span> Окончание приёма документов <strong>со сдачей</strong> вступительных испытаний</li>
+    <li><span class="date">11–25 июля</span> Проведение вступительных испытаний</li>
+    <li><span class="date">25 июля до 17:00</span> Окончание приёма документов <strong>без</strong> вступительных испытаний</li>
+    <li><span class="date">27 июля</span> Публикация конкурсных списков</li>
+    <li><span class="date">1 августа до 12:00 МСК</span> <strong>Приоритетный этап:</strong> согласие на зачисление</li>
+    <li><span class="date">3 августа</span> Приказы о зачислении (приоритетный этап)</li>
+    <li><span class="date">5 августа до 12:00 МСК</span> <strong>Основной этап:</strong> согласие на зачисление</li>
+    <li><span class="date">7 августа</span> Приказы о зачислении (основной этап)</li>
+    <li><span class="date">9 августа до 12:00 МСК</span> <strong>Дополнительный этап:</strong> согласие на зачисление</li>
+    <li><span class="date">11 августа</span> Приказы о зачислении (дополнительный этап)</li>
+    <li><span class="date">12 августа</span> Установление количества мест для доп. приёма</li>
+  </ul>
+</div>
+
+<h3>Бакалавриат и специалитет — платные места (первичный приём)</h3>
+<div class="card reveal">
+  <ul class="timeline reveal">
+    <li><span class="date">20 июня</span> Начало приёма заявлений</li>
+    <li><span class="date">25 июля до 17:00</span> Окончание приёма документов</li>
+    <li><span class="date">11–25 июля</span> Вступительные испытания</li>
+    <li><span class="date">15 августа до 12:00 МСК</span> Окончание заключения договоров об образовании</li>
+    <li><span class="date">18 августа</span> Завершение зачисления</li>
+  </ul>
+</div>
+
+<h3>Бакалавриат и специалитет — платные места (дополнительный приём)</h3>
+<div class="card reveal">
+  <ul class="timeline reveal">
+    <li><span class="date">20 июня</span> Начало приёма</li>
+    <li><span class="date">18 августа до 17:00</span> Окончание приёма документов <strong>со сдачей</strong></li>
+    <li><span class="date">22 августа до 17:00</span> Окончание приёма документов <strong>без сдачи</strong></li>
+    <li><span class="date">24 августа</span> Публикация конкурсных списков (доп. приём)</li>
+    <li><span class="date">26 августа до 12:00 МСК</span> Согласие на зачисление (доп. приём)</li>
+    <li><span class="date">27–29 августа</span> Приказы о зачислении (доп. приём)</li>
+  </ul>
+</div>
+</section>
+
+<section id="stages">
+<h2>Этапы зачисления</h2>
+
+<h3>Приоритетный этап</h3>
+<div class="card reveal">
+  <ul style="margin-left:16px;">
+    <li>Особая квота (победители олимпиад)</li>
+    <li>Инвалиды и лица с ОВЗ</li>
+    <li>Граждане РФ, имеющие право на приём до конкурсных списков</li>
+  </ul>
+</div>
+
+<h3>Основной этап</h3>
+<div class="card reveal">
+  <ul style="margin-left:16px;">
+    <li>Все остальные поступающие на бюджетные места</li>
+  </ul>
+</div>
+
+<h3>Дополнительный этап</h3>
+<div class="card reveal">
+  <ul style="margin-left:16px;">
+    <li>Незаполненные места после основного этапа</li>
+  </ul>
+</div>
+
+<div class="alert alert-warning reveal">Согласие на зачисление предоставляется <strong>до 12:00 по московскому времени</strong> в указанный день.</div>
+</section>
+
+<section id="groups">
+<h2>Конкурсные группы</h2>
+<div class="table-card reveal">
+<div class="card-title">Типы конкурсов</div>
+<table>
+  <thead><tr><th>Тип</th><th>Описание</th></tr></thead>
+  <tbody>
+    <tr><td><span class="tag">Однопрофильный</span></td><td>В пределах одной специальности/направления</td></tr>
+    <tr><td><span class="tag">Многопрофильный</span></td><td>По нескольким специальностям в рамках укрупнённой группы</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="table-card reveal">
+<div class="card-title">Разделение конкурсов</div>
+<ul style="margin-left:16px;">
+  <li>По Университету / по филиалу</li>
+  <li>По форме обучения (очная / заочная)</li>
+  <li>По конкурсному профилю</li>
+  <li>По источнику финансирования (бюджет / платные)</li>
+  <li>По видам мест (особая квота / отдельная квота / целевая / основные)</li>
+</ul>
+</div>
+
+<div class="alert alert-success reveal">По одним и тем же программам университет может проводить <strong>различные однопрофильные и/или многопрофильные конкурсы</strong> по разным конкурсным группам.</div>
+</section>
+
+<section id="rules">
+<h2>Правила приёма</h2>
+
+<div class="table-card reveal">
+<div class="card-title">Конкурсные баллы</div>
+<p><strong>Сумма = Баллы за вступительные испытания + Баллы за индивидуальные достижения</strong></p>
+<p class="muted">Каждое испытание оценивается по 100-балльной шкале. Поступающий сдаёт каждое испытание однократно.</p>
+</div>
+
+<div class="table-card reveal">
+<div class="card-title">Формы испытаний</div>
+<ul style="margin-left:16px;">
+  <li><strong>ЕГЭ</strong> — используется при наличии результатов</li>
+  <li><strong>Внутренние испытания</strong> — компьютерное тестирование</li>
+  <li><strong>Испытания на базе профессионального образования</strong> — для поступающих со СПО/ВПО</li>
+</ul>
+</div>
+
+<div class="table-card reveal">
+<div class="card-title">Дистанционные испытания</div>
+<ul style="margin-left:16px;">
+  <li>Для инвалидов / ОВЗ</li>
+  <li>Для иностранцев (при визовом режиме)</li>
+  <li>Для остальных — при болезни, карантине (с подтверждением)</li>
+</ul>
+</div>
+
+<div class="table-card reveal">
+<div class="card-title">Чем можно пользоваться на испытаниях</div>
+<ul style="margin-left:16px;">
+  <li><strong>Химия:</strong> непрограммируемый калькулятор (cos, sin, tg), таблица Менделеева, таблица растворимости, ряд напряжений металлов</li>
+  <li><strong>Остальные:</strong> только материалы экзаменатора</li>
+  <li>Сумки, телефоны — у входа. Один организатор у входа, один в аудитории</li>
+</ul>
+</div>
+</section>
+
+<section id="prof">
+<h2>Поступающие на базе СПО / ВПО</h2>
+
+<div class="table-card reveal">
+<div class="card-title">Соответствие испытаний</div>
+<table>
+  <thead><tr><th>На базе СПО</th><th>Соответствует ЕГЭ</th></tr></thead>
+  <tbody>
+    <tr><td>Основы социальной медицины</td><td>Обществознание (39.03.02)</td></tr>
+    <tr><td>Теория и методика социальной работы</td><td>История (39.03.02)</td></tr>
+    <tr><td>Медицинская химия</td><td>Химия (5 спец. программ)</td></tr>
+    <tr><td>Анатомия и физиология человека</td><td>Биология (5 спец. программ)</td></tr>
+    <tr><td>Основы математики</td><td>Математика</td></tr>
+    <tr><td>Медицинская информатика</td><td>Информатика</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="table-card reveal">
+<div class="card-title">На базе высшего образования</div>
+<p>Испытания на базе профессионального образования по тем же предметам, что и общеобразовательные.</p>
+<p>Форма — компьютерное тестирование.</p>
+</div>
+
+<div class="table-card reveal">
+<div class="card-title">На базе СПО несоответствующего профиля</div>
+<p>Только ЕГЭ. Перечень испытаний полностью совпадает с испытаниями на базе среднего общего образования.</p>
+</div>
+</section>
+
+<section id="quotas">
+<h2>Квоты</h2>
+<div class="table-card reveal">
+<table>
+  <thead><tr><th>Вид квоты</th><th>Описание</th></tr></thead>
+  <tbody>
+    <tr><td><span class="tag tag-danger">Особая</span></td><td>Для олимпиадников, спортсменов и др.</td></tr>
+    <tr><td><span class="tag tag-warning">Отдельная</span></td><td>Для инвалидов и лиц с ОВЗ</td></tr>
+    <tr><td><span class="tag">Целевая</span></td><td>По заявке заказчика (юр. лица/ИП)</td></tr>
+    <tr><td>Основные бюджетные</td><td>Контрольные цифры приёма</td></tr>
+  </tbody>
+</table>
+</div>
+<div class="alert alert-warning reveal"><strong>Особая квота:</strong> зачисление на приоритетном этапе, до публикации конкурсных списков.<br><strong>Отдельная квота:</strong> без вступительных испытаний.<br><strong>Целевая квота:</strong> зачисление не ранее 15 июня и не позднее 19 июня.</div>
+</section>
+
+<section id="extras">
+<h2>Прочее</h2>
+
+<div class="table-card reveal">
+<div class="card-title">Апелляция</div>
+<p>Подаётся в течение следующего рабочего дня после объявления результатов испытания.</p>
+<p>Порядок — Положение об апелляционной комиссии (утв. ректором от 12.09.2018, изм. от 25.05.2022).</p>
+</div>
+
+<div class="table-card reveal">
+<div class="card-title">Средний балл документа</div>
+<p>При равенстве по иным критериям ранжирования — учитывается средний балл документа об образовании.</p>
+</div>
+
+<div class="table-card reveal">
+<div class="card-title">Целевой набор</div>
+<p>Заказчик цели устанавливает дополнительные мероприятия профориентации. За участие начисляется до 5 баллов.</p>
+</div>
+</section>
+
+<footer class="site-footer">
+<p>
+  Шпаргалка составлена по «Правилам приёма ЯГМУ 2026/2027» + данным сайта ysmu.ru<br>
+  Источники: <a href="https://ysmu.ru/abitur/" target="_blank">ysmu.ru/abitur</a>, <a href="https://ysmu.ru/abitur/kontakty-priemnoy-komissii/" target="_blank">контакты ПК</a>
+</p>
+<div class="footer-decor"><span>2026</span></div>
+</footer>
+
+</main>
+
+<script>
+// ============================================
+// MOBILE MENU
+// ============================================
+const mobileToggle = document.getElementById('mobileToggle');
+const sidebar = document.getElementById('sidebar');
+const mobileOverlay = document.getElementById('mobileOverlay');
+
+function closeMobile() {
+  sidebar.classList.remove('open');
+  mobileOverlay.classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+mobileToggle.addEventListener('click', () => {
+  const isOpen = sidebar.classList.toggle('open');
+  mobileOverlay.classList.toggle('active');
+  document.body.style.overflow = isOpen ? 'hidden' : '';
+});
+
+mobileOverlay.addEventListener('click', closeMobile);
+
+document.querySelectorAll('.nav-link').forEach(link => {
+  link.addEventListener('click', () => {
+    if (window.innerWidth <= 768) closeMobile();
+  });
+});
+
+// ============================================
+// ACTIVE NAV (Intersection Observer)
+// ============================================
+const navLinks = document.querySelectorAll('.nav-link');
+const sections = document.querySelectorAll('section[id]');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      navLinks.forEach(link => link.classList.remove('active'));
+      const active = document.querySelector(`.nav-link[href="#${entry.target.id}"]`);
+      if (active) active.classList.add('active');
+    }
+  });
+}, { rootMargin: '-10% 0px -70% 0px' });
+
+sections.forEach(s => observer.observe(s));
+
+// ============================================
+// SMOOTH SCROLL (enhanced)
+// ============================================
+document.querySelectorAll('.nav-link').forEach(link => {
+  link.addEventListener('click', e => {
+    e.preventDefault();
+    const target = document.querySelector(link.getAttribute('href'));
+    if (target) {
+      const top = target.getBoundingClientRect().top + window.pageYOffset - 16;
+      window.scrollTo({ top, behavior: 'smooth' });
+    }
+  });
+});
+
+// ============================================
+// SCROLL PROGRESS BAR
+// ============================================
+const progressBar = document.getElementById('progress-bar');
+
+function updateProgress() {
+  const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+  const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+  const progress = docHeight > 0 ? scrollTop / docHeight : 0;
+  progressBar.style.transform = `scaleX(${progress})`;
+}
+
+// ============================================
+// SCROLL-TO-TOP BUTTON
+// ============================================
+const scrollTopBtn = document.getElementById('scrollTop');
+
+function updateScrollTopBtn() {
+  if (window.pageYOffset > 500) {
+    scrollTopBtn.classList.add('visible');
+  } else {
+    scrollTopBtn.classList.remove('visible');
+  }
+}
+
+scrollTopBtn.addEventListener('click', () => {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+// ============================================
+// SCROLL REVEAL ANIMATIONS
+// ============================================
+function revealOnScroll() {
+  // Reveal elements with .reveal class
+  document.querySelectorAll('.reveal').forEach(el => {
+    if (el.dataset.revealed) return;
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight * 0.92) {
+      el.classList.add('revealed');
+      el.dataset.revealed = 'true';
+
+      // Trigger nested timeline table row reveals
+      const tables = el.querySelectorAll('table tbody');
+      tables.forEach(tbody => tbody.classList.add('revealed'));
+
+      // Trigger heading underline animation
+      const h2 = el.querySelector('h2');
+      if (h2) h2.classList.add('revealed');
+    }
+  });
+
+  // Separate observer for h2 headings inside revealed sections
+}
+
+// ============================================
+// THROTTLED SCROLL HANDLER
+// ============================================
+let ticking = false;
+
+function onScroll() {
+  if (!ticking) {
+    requestAnimationFrame(() => {
+      updateProgress();
+      updateScrollTopBtn();
+      revealOnScroll();
+      ticking = false;
+    });
+    ticking = true;
+  }
+}
+
+window.addEventListener('scroll', onScroll, { passive: true });
+
+// Initial call
+updateProgress();
+updateScrollTopBtn();
+revealOnScroll();
+</script>
+
+</body>
+</html>
